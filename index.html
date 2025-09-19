@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashionista - Online Clothing Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="header">
+    <div class="logo">Fashionista</div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#cart">Cart</a></li>
+        <li><a href="#checkout">Checkout</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Overlay للضباب -->
+    <div class="hero-overlay"></div>
+
+
+
+    <!-- المحتوى -->
+    <div class="hero-content">
+        <h1>Discover Your Style</h1>
+        <p>Latest fashion trends for Men, Women, and Kids</p>
+        <a href="#shop" class="btn">Shop Now</a>
+    </div>
+</section>
+
+  <!-- Shop Section -->
+  <section class="shop" id="shop">
+    <h2>Our Products</h2>
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="imge/Size_M__L__XL___2XL__Code_07T399_1.webp" alt="T-shirt">
+        <h3>Classic T-shirt</h3>
+        <p>$40</p>
+        <button onclick="addToCart('Classic T-shirt', 40)">Add to Cart</button>
+        <button onclick="viewProduct('Classic T-shirt','imge/Size_M__L__XL___2XL__Code_07T399_1.webp','Comfortable cotton T-shirt for everyday wear.',40)">View</button>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="imge/28245-جاكت-رجالى--(6).webp" alt="Jacket">
+        <h3>Leather Jacket</h3>
+        <p>$150</p>
+        <button onclick="addToCart('Leather Jacket', 150)">Add to Cart</button>
+        <button onclick="viewProduct('Leather Jacket','imge/28245-جاكت-رجالى--(6).webp','Stylish leather jacket perfect for winter.',150)">View</button>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="imge/P01009486.avif" alt="Dress">
+        <h3>Summer Dress</h3>
+        <p>$70</p>
+        <button onclick="addToCart('Summer Dress', 70)">Add to Cart</button>
+        <button onclick="viewProduct('Summer Dress','imge/P01009486.avif','Light and breezy dress ideal for hot days.',70)">View</button>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="imge/AR-316478988104_2.avif" alt="Shoes">
+        <h3>Running Shoes</h3>
+        <p>$90</p>
+        <button onclick="addToCart('Running Shoes', 90)">Add to Cart</button>
+        <button onclick="viewProduct('Running Shoes','imge/AR-316478988104_2.avif','Comfortable and durable shoes for sports.',90)">View</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Modal -->
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modal-img" src="" alt="Product Image">
+      <h2 id="modal-title">Product Title</h2>
+      <p id="modal-desc">Product Description</p>
+      <p id="modal-price">$0</p>
+      <button id="modal-add" class="btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Cart Section -->
+  <section id="cart" class="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total">
+      <h3>Total: $<span id="cart-total">0</span></h3>
+      <button onclick="goToCheckout()" class="btn">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <!-- Checkout Section -->
+  <section id="checkout" class="checkout">
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="email@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" placeholder="123 Main St" required>
+      </div>
+      <div class="form-group">
+        <label for="card">Credit Card</label>
+        <input type="text" id="card" placeholder="1234 5678 9012 3456" required>
+      </div>
+      <button type="submit" class="btn">Complete Purchase</button>
+    </form>
+  </section>
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Fashionista is a premier fashion brand dedicated to delivering the latest trends for men, women, and kids. We combine high-quality materials, contemporary designs, and exceptional craftsmanship to create looks that inspire confidence and style. At Fashionista, customer satisfaction and timeless elegance are at the heart of everything we do.</p>
+    <img src="imge/images.jfif" alt="About Us">
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Blog Section -->
+  <section id="blog" class="blog">
+    <h2>Fashion Blog</h2>
+    <div class="blog-grid">
+      <article class="blog-post">
+        <img src="imge/OIP.webp" alt="Blog 1">
+        <h3>Top 10 Fashion Trends 2025</h3>
+        <p>Discover the latest must-have styles dominating the fashion world this year.</p>
+        <a href="#">Read More</a>
+      </article>
+      <article class="blog-post">
+        <img src="imge/8b597a61d72bca43247e973878eb3d56.jpg" alt="Blog 2">
+        <h3>How to Style Your Summer Outfits</h3>
+        <p>Learn how to stay stylish and cool during the hot summer months.</p>
+        <a href="#">Read More</a>
+      </article>
+      <article class="blog-post">
+        <img src="imge/OIP (1).webp" alt="Blog 3">
+        <h3>Street Style Inspirations</h3>
+        <p>From casual looks to bold statements, get inspired by the street fashion trends.</p>
+        <a href="#">Read More</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lookbook Section -->
+  <section id="lookbook" class="lookbook">
+    <h2>Our Lookbook</h2>
+    <div class="lookbook-grid">
+      <img src="imge/2186b6111380391.600092abea884.jpg" alt="Look 1">
+      <img src="imge/26f148111380391.600092abebb32.jpg" alt="Look 2">
+      <img src="imge/OIP (3).webp" alt="Look 3">
+      <img src="imge/OIP (2).webp" alt="Look 4">
+      <img src="imge/th.webp" alt="Look 5">
+      <img src="imge/OIP (4).webp" alt="Look 6">
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"Amazing quality and stylish clothes! I always find what I need."</p>
+        <h4>- Sarah W.</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Fast delivery and excellent customer service. Highly recommended!"</p>
+        <h4>- James P.</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Great offers and trendy outfits. This is my favorite online store!"</p>
+        <h4>- Amina K.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What payment methods do you accept?</h3>
+      <p>We accept credit cards, PayPal, and cash on delivery.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do you offer international shipping?</h3>
+      <p>Yes, we ship worldwide with reliable courier partners.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I return or exchange an item?</h3>
+      <p>Absolutely! You can return or exchange within 14 days of purchase.</p>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section id="newsletter" class="newsletter">
+    <h2>Subscribe to Our Newsletter</h2>
+    <form id="newsletter-form">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+  </section>
+
+
+<!-- Rating Widget -->
+<div id="ratingWidget" class="rating-widget">
+  <span class="star" data-value="1">&#9733;</span>
+  <span class="star" data-value="2">&#9733;</span>
+  <span class="star" data-value="3">&#9733;</span>
+  <span class="star" data-value="4">&#9733;</span>
+  <span class="star" data-value="5">&#9733;</span>
+</div>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Fashionista</h3>
+        <p>Your trusted fashion brand bringing you the latest trends with quality and style.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: support@fashionista.com</p>
+        <p>Phone: +123 456 7890</p>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Fashionista. All rights reserved.</p>
+
+
+
+<footer id="footer" class="footer">
+    <div class="footer-content">
+        <!-- باقي المحتوى -->
+    </div>
+    <p class="footer-bottom">© 2025 Fashionista. All rights reserved.</p>
+    <p class="footer-author">Designed & Developed by Mohamed Abdelhamed</p>
+</footer>
+
+
+
+
+
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
